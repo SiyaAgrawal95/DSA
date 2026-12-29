@@ -90,6 +90,35 @@ void levelOrder(Node* root){
     }
     cout<<endl;
 }
+
+int height(Node* root){
+    if(root==NULL){
+        return 0;
+    }
+
+    int leftHt = height(root->left);
+    int rightHt = height(root->right);
+    return max(leftHt, rightHt)+1;
+}
+
+int count(Node* root){
+    if(root==NULL){
+        return 0;
+    }
+
+    int leftCount = count(root->left);
+    int rightCount = count(root->right);
+    return leftCount+ rightCount + 1;
+}
+int sum(Node* root){
+    if(root==NULL){
+        return 0;
+    }
+
+    int leftSum = sum(root->left);
+    int rightSum = sum(root->right);
+    return leftSum + rightSum + root->data;
+}
 int main(){
     vector<int> preorder = {
     1, 2, -1, -1,
@@ -109,5 +138,9 @@ int main(){
     cout<<endl;
     levelOrder(root);
     cout<<endl;
+
+    cout<<"height :" << height(root)<< endl;
+    cout<<"count :" << count(root)<<endl;
+    cout<<"sum :" << sum(root)<<endl;
     return 0;
 }
